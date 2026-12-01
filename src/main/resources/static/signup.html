@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create account · AI Mentor</title>
+    <link rel="stylesheet" href="css/auth-style.css">
+    <script src="js/auth-common.js"></script>
+</head>
+<body>
+<button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle theme"></button>
+
+<main class="auth-card wide">
+    <div class="brand"><span class="brand-mark">AI</span> AI Mentor</div>
+
+    <h1>Create your account</h1>
+    <p class="subtitle">Takes about a minute. You will use your username to sign in.</p>
+
+    <div id="alert" class="alert" role="alert"></div>
+
+    <form id="signupForm" novalidate>
+
+        <h2>Profile</h2>
+        <div class="row-2">
+            <div class="field">
+                <label for="name">Full name</label>
+                <input id="name" type="text" autocomplete="name" maxlength="60" placeholder="e.g. Shreyas Taralekar">
+                <p class="error"></p>
+            </div>
+            <div class="field">
+                <label for="username">Username</label>
+                <input id="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="39" placeholder="e.g. shreyas-t">
+                <p class="hint">3-39 characters: letters, numbers and single hyphens.</p>
+                <p class="error"></p>
+                <p class="ok-text"></p>
+            </div>
+        </div>
+
+        <h2>Contact</h2>
+        <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="150" placeholder="name@example.com">
+            <p class="error"></p>
+        </div>
+        <div class="field">
+            <label for="mobile">Mobile number</label>
+            <div class="phone-row">
+                <select id="countryCode" aria-label="Country code">
+                    <option value="+91" selected>🇮🇳 +91</option>
+                    <option value="+1">🇺🇸 +1</option>
+                    <option value="+44">🇬🇧 +44</option>
+                    <option value="+61">🇦🇺 +61</option>
+                    <option value="+65">🇸🇬 +65</option>
+                    <option value="+971">🇦🇪 +971</option>
+                    <option value="+49">🇩🇪 +49</option>
+                    <option value="+33">🇫🇷 +33</option>
+                </select>
+                <input id="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="15" placeholder="98765 43210">
+            </div>
+            <p class="error"></p>
+        </div>
+
+        <h2>Password</h2>
+        <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+                <input id="password" type="password" autocomplete="new-password" maxlength="64">
+                <button type="button" class="toggle-pw" data-toggle-password="password" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <div class="meter" id="meter" data-level="0"><span></span><span></span><span></span><span></span></div>
+            <p class="meter-label" id="meterLabel"></p>
+            <ul class="rules" id="rules"></ul>
+            <p class="error"></p>
+        </div>
+        <div class="field">
+            <label for="confirmPassword">Confirm password</label>
+            <div class="input-wrap">
+                <input id="confirmPassword" type="password" autocomplete="new-password" maxlength="64">
+                <button type="button" class="toggle-pw" data-toggle-password="confirmPassword" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <p class="error"></p>
+        </div>
+
+        <h2>Account recovery</h2>
+        <p class="hint" style="margin-top:0">Pick three different questions. If you ever forget your password, we will ask you one of them at random.</p>
+        <div id="questions"></div>
+        <div class="field" id="questionsField"><p class="error"></p></div>
+
+        <button class="btn" type="submit" id="submitBtn"><span class="spinner"></span><span>Create account</span></button>
+    </form>
+
+    <p class="footer">Already have an account? <a href="/login.html">Sign in</a></p>
+</main>
+
+<script src="js/signup.js"></script>
+</body>
+</html>

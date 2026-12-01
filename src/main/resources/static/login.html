@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in · AI Mentor</title>
+    <link rel="stylesheet" href="css/auth-style.css">
+    <script src="js/auth-common.js"></script>
+</head>
+<body>
+<button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle theme"></button>
+
+<main class="auth-card">
+    <div class="brand"><span class="brand-mark">AI</span> AI Mentor</div>
+
+    <h1>Welcome back</h1>
+    <p class="subtitle">Sign in to continue to your workspace.</p>
+
+    <div id="alert" class="alert" role="alert"></div>
+
+    <form id="loginForm" method="post" action="/login" novalidate>
+        <input type="hidden" name="_csrf" id="csrf">
+
+        <div class="field">
+            <label for="username">Username or email</label>
+            <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" autofocus>
+            <p class="error"></p>
+        </div>
+
+        <div class="field">
+            <div class="label-row">
+                <label for="password">Password</label>
+                <a href="/forgot-password.html">Forgot password?</a>
+            </div>
+            <div class="input-wrap">
+                <input id="password" name="password" type="password" autocomplete="current-password">
+                <button type="button" class="toggle-pw" data-toggle-password="password" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <p class="error"></p>
+        </div>
+
+        <button class="btn" type="submit" id="submitBtn"><span class="spinner"></span><span>Sign in</span></button>
+    </form>
+
+    <p class="footer">New to AI Mentor? <a href="/signup.html">Create an account</a></p>
+</main>
+
+<script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+POST http://localhost:8080/calculator/multiply
+Content-Type: application/json
+
+{
+  "num1": 5,
+  "num2": 5
+}

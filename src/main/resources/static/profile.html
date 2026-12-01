@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Account settings · AI Mentor</title>
+    <link rel="stylesheet" href="css/auth-style.css">
+    <script src="js/auth-common.js"></script>
+</head>
+<body>
+<button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle theme"></button>
+
+<main class="auth-card wide">
+    <div class="top-actions">
+        <div class="brand" style="margin:0"><span class="brand-mark">AI</span> AI Mentor</div>
+        <a href="/">← Back to chat</a>
+    </div>
+
+    <h1>Account settings</h1>
+    <p class="subtitle">Manage your profile, password and recovery questions.</p>
+
+    <div id="alert" class="alert" role="alert"></div>
+
+    <!-- Profile + password -->
+    <form id="profileForm" class="section" novalidate>
+        <div class="section-head"><h2>Profile</h2></div>
+        <div class="row-2">
+            <div class="field"><label for="username">Username</label><input id="username" type="text" disabled></div>
+            <div class="field"><label for="mobile">Mobile</label><input id="mobile" type="text" disabled></div>
+        </div>
+        <div class="field"><label for="email">Email</label><input id="email" type="email" disabled></div>
+        <div class="field">
+            <label for="name">Display name</label>
+            <input id="name" type="text" maxlength="60" autocomplete="name">
+            <p class="error"></p>
+        </div>
+
+        <div class="section-head" style="margin-top:28px"><h2>Change password</h2></div>
+        <p class="hint" style="margin-top:6px">Leave these blank to keep your current password.</p>
+        <div class="field">
+            <label for="currentPassword">Current password</label>
+            <div class="input-wrap">
+                <input id="currentPassword" type="password" autocomplete="current-password">
+                <button type="button" class="toggle-pw" data-toggle-password="currentPassword" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <p class="error"></p>
+        </div>
+        <div class="field">
+            <label for="newPassword">New password</label>
+            <div class="input-wrap">
+                <input id="newPassword" type="password" autocomplete="new-password" maxlength="64">
+                <button type="button" class="toggle-pw" data-toggle-password="newPassword" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <div class="meter" id="meter" data-level="0"><span></span><span></span><span></span><span></span></div>
+            <p class="meter-label" id="meterLabel"></p>
+            <ul class="rules" id="rules"></ul>
+            <p class="error"></p>
+        </div>
+        <div class="field">
+            <label for="confirmPassword">Confirm new password</label>
+            <div class="input-wrap">
+                <input id="confirmPassword" type="password" autocomplete="new-password" maxlength="64">
+                <button type="button" class="toggle-pw" data-toggle-password="confirmPassword" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <p class="error"></p>
+        </div>
+        <button class="btn" type="submit" id="saveProfile"><span class="spinner"></span><span>Save changes</span></button>
+    </form>
+
+    <!-- Security questions -->
+    <form id="questionsForm" class="section" novalidate>
+        <div class="section-head">
+            <h2>Security questions</h2>
+            <span class="badge warn" id="qBadge">Checking…</span>
+        </div>
+        <p class="hint" style="margin-top:6px">These questions are used only when legacy recovery is enabled. Saving replaces your existing answers.</p>
+        <div id="questions"></div>
+        <div class="field">
+            <label for="qPassword">Current password</label>
+            <div class="input-wrap">
+                <input id="qPassword" type="password" autocomplete="current-password">
+                <button type="button" class="toggle-pw" data-toggle-password="qPassword" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <p class="error"></p>
+        </div>
+        <button class="btn secondary" type="submit" id="saveQuestions"><span class="spinner"></span><span>Save security questions</span></button>
+    </form>
+
+    <section class="section" aria-labelledby="privacyTitle">
+        <h2 id="privacyTitle">Data and privacy</h2>
+        <a class="btn secondary privacy-link" href="/api/privacy/export" download>Download my data</a>
+        <button class="btn secondary" type="button" id="deleteChats">Delete all conversations</button>
+    </section>
+
+    <div class="section">
+        <button class="btn secondary" type="button" id="logoutBtn" style="margin-top:0">Sign out</button>
+    </div>
+</main>
+
+<script src="js/profile.js"></script>
+</body>
+</html>
